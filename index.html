@@ -426,13 +426,13 @@
       </div>
       <nav>
         <a href="#download">下载</a><a href="#help">使用说明</a>
-        <a href="#versions">版本记录</a>
+        <!-- history-nav --><!-- /history-nav -->
       </nav>
     </header>
     <main>
       <section id="intro">
         <div>
-          <div class="eyebrow">WINDOWS x64　/　V1.0.4</div>
+          <div class="eyebrow">WINDOWS x64　/　V1.0.6</div>
           <h1>从胸部 CT<br />看见肺内结构</h1>
           <p>
             旋转双肺模型，逐层查看气道与血管。点选肺段或亚肺段候选区，在轴位、冠状位和矢状位切片上同步定位。
@@ -479,12 +479,12 @@
             ><small>ZIP · 约 123 MB　/　激活后下载引擎</small>
             <div
               class="options"
-              data-sha="72132c8375c88be20f0c8d079ef064925c858bec0257fe1fd4a3b32aad80f322"
-              data-size="122901503"
+              data-sha="6d89d1b7f5f32a7a6b46f9347aa3a28db984d2fa494fcdae34fdbe0399f346d9"
+              data-size="122909979"
             >
               <a
                 class="mirror"
-                href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.4/PulmoStudio-Preview-x64.zip"
+                href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.6/PulmoStudio-Preview-x64.zip"
                 >GitHub 直连</a
               >
             </div>
@@ -501,12 +501,12 @@
             ><small>ZIP · 约 123 MB　/　首次启动下载引擎</small>
             <div
               class="options"
-              data-sha="27958c8226003c6c6050a9c82e097394824ed557fa87c2b7474a4d9f83cd1b8c"
-              data-size="122901648"
+              data-sha="e5df7931679013594257ad86eee42ba9cfa8bf8a87f6e1624ff78b3c9be7b4cf"
+              data-size="122910124"
             >
               <a
                 class="mirror"
-                href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.4/PulmoStudio-Full-x64.zip"
+                href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.6/PulmoStudio-Full-x64.zip"
                 >GitHub 直连</a
               >
             </div>
@@ -518,13 +518,18 @@
           智能下载会自动选择可用线路，下载期间请保持页面打开。线路由 GitHub
           和第三方 gh-proxy.org、gh-proxy.com 提供。<br />重建引擎约 3.31
           GB，保存在软件所在目录。请在该盘预留 10 GB。<a
-            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.4/SHA256SUMS.txt"
+            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.6/SHA256SUMS.txt"
             >查看 SHA-256 校验值</a
           >
         </div>
       </section>
+      <!-- pinned --><!-- /pinned -->
       <section id="help">
         <h2>使用说明</h2>
+        <details>
+          <summary>遇到激活或运行问题怎么办？</summary>
+          <p>点击错误提示旁的“查看诊断报告”，或从软件右上角的使用说明进入。可先查看内容，自愿选择仅导出或同意发送。报告不含影像、设备码或授权码。确认发送后，报告加密经 Cloudflare 转交发行方并保存至 GitHub 私有仓库。网络服务商可见连接地址和时间。若未收到回执，可将导出的报告通过原支持渠道交给发行方。</p>
+        </details>
         <details>
           <summary>智能下载需要手动选择线路吗？</summary>
           <p>
@@ -584,27 +589,7 @@
           </p>
         </details>
       </section>
-      <section id="versions" aria-labelledby="versions-title">
-        <h2 id="versions-title">版本记录</h2>
-        <dl>
-          <dt>1.0.4</dt>
-          <dd>
-            调节气道、血管和肺部分区的不透明度时，画面过渡更平滑。切换图层时会保留手动设置的分区不透明度。
-          </dd>
-          <dt>1.0.3</dt>
-          <dd>新增智能下载。启动软件和载入影像时可查看进度提示。</dd>
-          <dt>1.0.2</dt>
-          <dd>改善网络不稳定时的下载体验，减少中断后需要重新下载的内容。</dd>
-          <dt>1.0.1</dt>
-          <dd>重建引擎随软件保存在同一块磁盘上，方便管理存储空间。</dd>
-          <dt>1.0.0</dt>
-          <dd>
-            首次发布 Windows 版，支持浏览内置示例、联动查看三维模型和多平面 CT
-            切片。
-          </dd>
-        </dl>
-        <a href="#download">下载最新版 ↑</a>
-      </section>
+      <!-- history --><!-- /history -->
     </main>
     <footer>
       <span>肺境 PulmoStudio　·　专有软件</span
