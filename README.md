@@ -6,10 +6,12 @@
 
 | 下载 Windows 版 | 使用方式 |
 | --- | --- |
-| [体验版 ZIP](https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.0/PulmoStudio-Preview-x64.zip) | 约 123 MB。无需授权即可浏览公开示例，激活后自动下载引擎并升级。 |
-| [完整版在线包 ZIP](https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.0/PulmoStudio-Full-x64.zip) | 约 123 MB。首次运行立即下载引擎，准备好并激活后可导入 DICOM。 |
+| [体验版 ZIP](https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.1/PulmoStudio-Preview-x64.zip) | 约 123 MB。无需授权即可浏览公开示例，激活后自动下载引擎并升级。 |
+| [完整版在线包 ZIP](https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.1/PulmoStudio-Full-x64.zip) | 约 123 MB。首次运行立即下载引擎，准备好并激活后可导入 DICOM。 |
 
-使用 Windows 自带解压功能完整解压，运行 PulmoStudio.exe。两版共享约 3.31 GB 的引擎，支持断点续传。请在系统盘预留 10 GB。无需逐个下载分块。可核对 [SHA-256 校验值](https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.0/SHA256SUMS.txt)。
+使用 Windows 自带解压功能完整解压，运行 PulmoStudio.exe。约 3.31 GB 的重建引擎会下载至程序目录下的 runtime 文件夹，支持断点续传。请在软件所在盘预留 10 GB。无需逐个下载分块。可核对 [SHA-256 校验值](https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.1/SHA256SUMS.txt)。
+
+网络不稳定时，可在[下载页](https://morrowind-free.github.io/PulmoStudio/#download)选择备用下载。软件内可暂停下载并选择“通过备用线路继续”。备用线路由第三方 gh-proxy.com 提供，客户端 ZIP 和引擎分块均有 SHA-256 校验。
 
 ![肺段分区与公开示例 CT](segments.png)
 

@@ -292,6 +292,28 @@
           scroll-behavior: auto;
         }
       }
+      .mirror {
+        display: block;
+        margin: 12px auto 0;
+        border: 0;
+        background: transparent;
+        color: #84dcd5;
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .mirror:disabled {
+        opacity: 0.7;
+        cursor: progress;
+      }
+      .mirror-status {
+        display: block;
+        text-align: center;
+        font-size: 13px;
+        color: #cadcec;
+      }
     </style>
   </head>
   <body>
@@ -327,7 +349,7 @@
     <main>
       <section id="intro">
         <div>
-          <div class="eyebrow">WINDOWS x64　/　V1.0.0</div>
+          <div class="eyebrow">WINDOWS x64　/　V1.0.1</div>
           <h1>从胸部 CT<br />看见肺内结构</h1>
           <p>
             旋转双肺模型，逐层查看气道与血管。点选肺段或亚肺段候选区，在轴位、冠状位和矢状位切片上同步定位。
@@ -360,9 +382,18 @@
             </p>
             <a
               class="cta"
-              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.0/PulmoStudio-Preview-x64.zip"
+              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.1/PulmoStudio-Preview-x64.zip"
               >↓ 下载体验版</a
             ><small>ZIP · 约 123 MB　/　激活后下载引擎</small>
+            <button
+              type="button"
+              class="mirror"
+              data-size="122890659"
+              data-sha="8b8d058e967bec60aee6ae1a9a41ce875087b65b2c22083a25be085e81462e6a"
+            >
+              备用下载 · gh-proxy.com
+            </button>
+            <span class="mirror-status" role="status"></span>
           </article>
           <article>
             <h3>完整版 · 在线包</h3>
@@ -373,21 +404,50 @@
             </p>
             <a
               class="cta"
-              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.0/PulmoStudio-Full-x64.zip"
+              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.1/PulmoStudio-Full-x64.zip"
               >↓ 下载完整版</a
             ><small>ZIP · 约 123 MB　/　首次启动下载引擎</small>
+            <button
+              type="button"
+              class="mirror"
+              data-size="122890804"
+              data-sha="96a12f711b6fb29d987b2675de72357f439f0f2179a1d8444f67dd34ffe5dd4b"
+            >
+              备用下载 · gh-proxy.com
+            </button>
+            <span class="mirror-status" role="status"></span>
           </article>
         </div>
         <div class="note">
-          两版使用相同的重建引擎，约 3.31 GB。请在系统盘预留 10 GB
-          空间。支持暂停与续传，同一 Windows 账户只需下载一次。<a
-            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.0/SHA256SUMS.txt"
+          重建引擎约 3.31 GB。下载、解压和引擎文件均保存在程序旁的 runtime
+          文件夹。请在软件所在盘预留 10 GB。<a
+            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.1/SHA256SUMS.txt"
             >查看 SHA-256 校验值</a
           >
         </div>
       </section>
       <section id="help">
         <h2>使用说明</h2>
+        <details>
+          <summary>GitHub 直连不稳定怎么办？</summary>
+          <p>
+            下载客户端时，可在上方选择备用下载。浏览器会向第三方 gh-proxy.com
+            请求公开文件，按本页提供的 SHA-256
+            校验后才会保存。第三方可以看到网络地址与下载请求，服务可用性因网络而异。
+          </p>
+          <p>
+            在软件中点击右上角的下载进度，选择“暂停下载”，然后点击“通过备用线路继续”。已下载的分块会重新校验并复用。如果无法联网，可向发行方索取离线完整包。
+          </p>
+        </details>
+        <details>
+          <summary>如何把重建引擎放到其他盘？</summary>
+          <p>
+            把整个软件文件夹解压到目标盘的可写目录，例如 D 盘的 PulmoStudio
+            文件夹。下载时需要约 10 GB
+            空间，安装完成后自动清除下载临时包。移动前请先退出软件并等待后台停止，移动时保留
+            runtime 文件夹。授权与影像缓存仍由当前 Windows 账户独立管理。
+          </p>
+        </details>
         <details open>
           <summary>下载后怎样打开？</summary>
           <p>
@@ -436,6 +496,65 @@
       >
     </footer>
     <script>
+      // Never navigate to an unverified third-party binary.
+      for (const button of document.querySelectorAll(".mirror")) {
+        button.addEventListener("click", async () => {
+          if (button.disabled) return;
+          const output = button.nextElementSibling;
+          const url = button.closest("article").querySelector("a.cta").href;
+          const limit = Number(button.dataset.size);
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 300000);
+          button.disabled = true;
+          try {
+            if (!crypto.subtle) throw new Error();
+            output.textContent = "正在连接备用线路…";
+            const r = await fetch("https://gh-proxy.com/" + url, {
+              credentials: "omit",
+              referrerPolicy: "no-referrer",
+              signal: controller.signal,
+            });
+            if (!r.ok || !r.body) throw new Error();
+            const bytes = new Uint8Array(limit);
+            const reader = r.body.getReader();
+            let size = 0;
+            while (true) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              if (size + value.length > limit) throw new Error();
+              bytes.set(value, size);
+              size += value.length;
+              output.textContent =
+                "正在下载 · " + Math.floor((size * 100) / limit) + "%";
+            }
+            if (size !== limit) throw new Error();
+            const digest = new Uint8Array(
+              await crypto.subtle.digest("SHA-256", bytes),
+            );
+            if (
+              Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join(
+                "",
+              ) !== button.dataset.sha
+            )
+              throw new Error();
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(
+              new Blob([bytes], { type: "application/zip" }),
+            );
+            link.download = url.split("/").pop();
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+            output.textContent = "校验通过，请查看浏览器下载列表";
+          } catch {
+            controller.abort();
+            output.textContent =
+              "下载或校验失败，未保存文件。请重试或使用直连。";
+          } finally {
+            clearTimeout(timer);
+            button.disabled = false;
+          }
+        });
+      }
       const choices = document.querySelectorAll("[data-img]");
       for (const choice of choices)
         choice.addEventListener("click", () => {
