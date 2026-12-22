@@ -240,8 +240,32 @@
         font-size: 14px;
         margin-top: 22px;
       }
-      #help {
+      #help,
+      #versions {
         padding-top: 10px;
+      }
+      #versions dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      #versions dt,
+      #versions dd {
+        margin: 0;
+        padding: 16px 0;
+        border-top: 1px solid #223548;
+        color: #b8cddd;
+      }
+      #versions dt {
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+        padding-right: clamp(18px, 4vw, 48px);
+      }
+      #versions dt:first-child {
+        color: #56e1d1;
+      }
+      #versions dd:first-of-type {
+        color: #e0edf6;
       }
       details {
         border-top: 1px solid #223548;
@@ -302,8 +326,8 @@
         article {
           padding: 22px;
         }
-        nav a:last-child {
-          display: none;
+        header {
+          flex-wrap: wrap;
         }
         footer {
           gap: 10px;
@@ -401,10 +425,8 @@
         >肺境 PulmoStudio
       </div>
       <nav>
-        <a href="#download">下载</a><a href="#help">使用说明</a
-        ><a href="https://github.com/Morrowind-Free/PulmoStudio/releases"
-          >版本记录 ↗</a
-        >
+        <a href="#download">下载</a><a href="#help">使用说明</a>
+        <a href="#versions">版本记录</a>
       </nav>
     </header>
     <main>
@@ -493,10 +515,9 @@
           </article>
         </div>
         <div class="note">
-          智能下载会自动比较 GitHub 与第三方
-          gh-proxy.org、gh-proxy.com，遇到停滞时换线续传，校验通过后保存。<br />重建引擎约
-          3.31 GB。下载、解压和引擎文件均保存在程序旁的 runtime
-          文件夹。请在软件所在盘预留 10 GB。<a
+          智能下载会自动选择可用线路，下载期间请保持页面打开。线路由 GitHub
+          和第三方 gh-proxy.org、gh-proxy.com 提供。<br />重建引擎约 3.31
+          GB，保存在软件所在目录。请在该盘预留 10 GB。<a
             href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.4/SHA256SUMS.txt"
             >查看 SHA-256 校验值</a
           >
@@ -505,14 +526,13 @@
       <section id="help">
         <h2>使用说明</h2>
         <details>
-          <summary>智能下载如何选择线路？</summary>
+          <summary>智能下载需要手动选择线路吗？</summary>
           <p>
-            点击智能下载后，浏览器会向 GitHub
-            和两家第三方镜像请求少量公开文件数据，自动选择响应快的可用线路。持续低速、停滞或断线时会重新测速，从已有进度继续。下载期间请保持页面打开，刷新或关闭页面会丢失网页下载进度。若浏览器限制跨站下载，可使用
+            无需手动选择。网络不稳定时，网页和软件会自动尝试换线续传。刷新或关闭页面会丢失网页下载进度。若浏览器限制跨站下载，可使用
             GitHub 直连。
           </p>
           <p>
-            完整版首次启动或体验版激活后，引擎也会自动选择线路。线路提供方可以看到网络地址和公开文件请求。点击软件右上角下载进度，可查看速度、暂停或继续。已下载的分块会重新校验并复用。如果无法联网，可向发行方索取离线完整包。
+            线路提供方可以看到网络地址和公开文件请求。点击软件右上角下载进度，可查看速度、暂停或继续。如果无法联网，可向发行方索取离线完整包。
           </p>
         </details>
         <details>
@@ -543,8 +563,9 @@
         <details>
           <summary>下载中断，或需要更换版本怎么办？</summary>
           <p>
-            在软件右上角查看下载进度，网络恢复后点击继续下载。已激活的体验版会自动升级，无需再下完整版。引擎准备好后即可离线使用。未检测到可用的
-            CUDA 显卡时使用 CPU，处理时间会更长。
+            引擎下载中断时，可在软件右上角查看进度并继续下载。已激活的体验版无需另下完整版。更换版本时请先退出旧版，将新版解压到新目录。首次运行前，将旧程序旁的
+            runtime 文件夹完整复制到新版 PulmoStudio.exe
+            旁，即可复用引擎和下载进度。
           </p>
         </details>
         <details>
@@ -562,6 +583,27 @@
             署名。第三方组件和数据说明详见下载包中的 NOTICE.md。
           </p>
         </details>
+      </section>
+      <section id="versions" aria-labelledby="versions-title">
+        <h2 id="versions-title">版本记录</h2>
+        <dl>
+          <dt>1.0.4</dt>
+          <dd>
+            调节气道、血管和肺部分区的不透明度时，画面过渡更平滑。切换图层时会保留手动设置的分区不透明度。
+          </dd>
+          <dt>1.0.3</dt>
+          <dd>新增智能下载。启动软件和载入影像时可查看进度提示。</dd>
+          <dt>1.0.2</dt>
+          <dd>改善网络不稳定时的下载体验，减少中断后需要重新下载的内容。</dd>
+          <dt>1.0.1</dt>
+          <dd>重建引擎随软件保存在同一块磁盘上，方便管理存储空间。</dd>
+          <dt>1.0.0</dt>
+          <dd>
+            首次发布 Windows 版，支持浏览内置示例、联动查看三维模型和多平面 CT
+            切片。
+          </dd>
+        </dl>
+        <a href="#download">下载最新版 ↑</a>
       </section>
     </main>
     <footer>
