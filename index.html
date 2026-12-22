@@ -314,6 +314,47 @@
         font-size: 13px;
         color: #cadcec;
       }
+      figure img {
+        height: auto;
+      }
+      #autoplay {
+        font: bold 14px/1 system-ui;
+        padding: 0;
+        min-width: 30px;
+        height: 30px;
+        border-color: #345068;
+        color: #66e4da;
+      }
+      #photo-status {
+        display: block;
+        text-align: center;
+        font-size: 13px;
+        color: #bed3e6;
+      }
+      @media (max-width: 480px) {
+        .switch {
+          gap: 2px;
+        }
+        .switch button {
+          padding: 6px 7px;
+          font-size: 13px;
+        }
+      }
+      .options {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+      }
+      .options .mirror {
+        margin: 12px 0 4px;
+      }
+      .options button:first-child {
+        font-weight: 650;
+      }
+      .mirror-status {
+        min-height: 24px;
+      }
     </style>
   </head>
   <body>
@@ -349,7 +390,7 @@
     <main>
       <section id="intro">
         <div>
-          <div class="eyebrow">WINDOWS x64　/　V1.0.1</div>
+          <div class="eyebrow">WINDOWS x64　/　V1.0.2</div>
           <h1>从胸部 CT<br />看见肺内结构</h1>
           <p>
             旋转双肺模型，逐层查看气道与血管。点选肺段或亚肺段候选区，在轴位、冠状位和矢状位切片上同步定位。
@@ -357,18 +398,30 @@
           <a class="cta" href="#download">选择下载版本 ↓</a>
           <p class="warning">仅供研究与教学。分区为算法估计，未经临床验证。</p>
         </div>
-        <figure>
+        <figure aria-label="工作站示例" aria-roledescription="轮播">
           <a id="view" href="segments.png" target="_blank" rel="noopener"
             ><img
               id="screen"
-              src="segments.png"
+              src="segments.webp"
+              fetchpriority="high"
+              width="1366"
+              height="768"
               alt="内置公开 CT 示例的肺段分区与切片联动"
           /></a>
           <div class="switch" aria-label="公开示例实拍">
             <button aria-pressed="true" data-img="segments">肺段分区</button
             ><button aria-pressed="false" data-img="vessels">气道与血管</button
             ><button aria-pressed="false" data-img="planes">多平面联动</button>
+            <button
+              id="autoplay"
+              type="button"
+              aria-label="暂停轮播"
+              title="暂停轮播"
+            >
+              Ⅱ
+            </button>
           </div>
+          <span id="photo-status" role="status"></span>
         </figure>
       </section>
       <section id="download">
@@ -382,17 +435,21 @@
             </p>
             <a
               class="cta"
-              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.1/PulmoStudio-Preview-x64.zip"
+              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.2/PulmoStudio-Preview-x64.zip"
               >↓ 下载体验版</a
             ><small>ZIP · 约 123 MB　/　激活后下载引擎</small>
-            <button
-              type="button"
-              class="mirror"
-              data-size="122890659"
-              data-sha="8b8d058e967bec60aee6ae1a9a41ce875087b65b2c22083a25be085e81462e6a"
+            <div
+              class="options"
+              data-sha="1943c941ad8918c9775d8adf0b924a6fd92ad1054fda95df1d4266d4e70a3bbb"
+              data-size="122892299"
             >
-              备用下载 · gh-proxy.com
-            </button>
+              <button class="mirror" type="button" data-host="gh-proxy.org">
+                分段加速下载
+              </button>
+              <button class="mirror" type="button" data-host="gh-proxy.com">
+                备用下载
+              </button>
+            </div>
             <span class="mirror-status" role="status"></span>
           </article>
           <article>
@@ -404,24 +461,29 @@
             </p>
             <a
               class="cta"
-              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.1/PulmoStudio-Full-x64.zip"
+              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.2/PulmoStudio-Full-x64.zip"
               >↓ 下载完整版</a
             ><small>ZIP · 约 123 MB　/　首次启动下载引擎</small>
-            <button
-              type="button"
-              class="mirror"
-              data-size="122890804"
-              data-sha="96a12f711b6fb29d987b2675de72357f439f0f2179a1d8444f67dd34ffe5dd4b"
+            <div
+              class="options"
+              data-sha="24e389c1d3d049ec801be6e9daea8d2cc2b8de1252bef6239774772047b75cc3"
+              data-size="122892444"
             >
-              备用下载 · gh-proxy.com
-            </button>
+              <button class="mirror" type="button" data-host="gh-proxy.org">
+                分段加速下载
+              </button>
+              <button class="mirror" type="button" data-host="gh-proxy.com">
+                备用下载
+              </button>
+            </div>
             <span class="mirror-status" role="status"></span>
           </article>
         </div>
         <div class="note">
-          重建引擎约 3.31 GB。下载、解压和引擎文件均保存在程序旁的 runtime
+          直连慢时，可选分段加速（gh-proxy.org）或备用下载（gh-proxy.com）。两条第三方线路均在保存前校验文件。<br />重建引擎约
+          3.31 GB。下载、解压和引擎文件均保存在程序旁的 runtime
           文件夹。请在软件所在盘预留 10 GB。<a
-            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.1/SHA256SUMS.txt"
+            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.2/SHA256SUMS.txt"
             >查看 SHA-256 校验值</a
           >
         </div>
@@ -431,12 +493,13 @@
         <details>
           <summary>GitHub 直连不稳定怎么办？</summary>
           <p>
-            下载客户端时，可在上方选择备用下载。浏览器会向第三方 gh-proxy.com
+            下载客户端时，可在上方选择分段加速或备用下载。浏览器会向所选第三方镜像
             请求公开文件，按本页提供的 SHA-256
             校验后才会保存。第三方可以看到网络地址与下载请求，服务可用性因网络而异。
           </p>
           <p>
-            在软件中点击右上角的下载进度，选择“暂停下载”，然后点击“通过备用线路继续”。已下载的分块会重新校验并复用。如果无法联网，可向发行方索取离线完整包。
+            在软件中点击右上角的下载进度，选择“暂停下载”，然后点击“分段加速 ·
+            gh-proxy.org”或选择备用线路。已下载的分块会重新校验并复用。如果无法联网，可向发行方索取离线完整包。
           </p>
         </details>
         <details>
@@ -496,75 +559,208 @@
       >
     </footer>
     <script>
-      // Never navigate to an unverified third-party binary.
-      for (const button of document.querySelectorAll(".mirror")) {
-        button.addEventListener("click", async () => {
-          if (button.disabled) return;
-          const output = button.nextElementSibling;
-          const url = button.closest("article").querySelector("a.cta").href;
-          const limit = Number(button.dataset.size);
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 300000);
-          button.disabled = true;
-          try {
-            if (!crypto.subtle) throw new Error();
-            output.textContent = "正在连接备用线路…";
-            const r = await fetch("https://gh-proxy.com/" + url, {
-              credentials: "omit",
-              referrerPolicy: "no-referrer",
-              signal: controller.signal,
-            });
-            if (!r.ok || !r.body) throw new Error();
-            const bytes = new Uint8Array(limit);
-            const reader = r.body.getReader();
-            let size = 0;
-            while (true) {
-              const { value, done } = await reader.read();
-              if (done) break;
-              if (size + value.length > limit) throw new Error();
-              bytes.set(value, size);
-              size += value.length;
-              output.textContent =
-                "正在下载 · " + Math.floor((size * 100) / limit) + "%";
+      // A stalled request only retries the current range. No mirror is contacted until selected.
+      for (const options of document.querySelectorAll(".options")) {
+        const output = options.nextElementSibling;
+        const buttons = [...options.querySelectorAll(".mirror")];
+        const url = options.closest("article").querySelector("a.cta").href;
+        const limit = Number(options.dataset.size);
+        let bytes,
+          offset = 0;
+        for (const button of buttons)
+          button.onclick = async () => {
+            if (button.disabled) return;
+            buttons.forEach((b) => (b.disabled = true));
+            try {
+              if (!crypto.subtle) throw Error("crypto");
+              bytes ||= new Uint8Array(limit);
+              let failures = 0;
+              const started = performance.now(),
+                before = offset;
+              while (offset < limit) {
+                const end = Math.min(limit, offset + 4 * 1024 * 1024) - 1;
+                const controller = new AbortController();
+                let timeout;
+                const reset = () => {
+                  clearTimeout(timeout);
+                  timeout = setTimeout(() => controller.abort(), 14000);
+                };
+                reset();
+                output.textContent =
+                  (failures ? "正在重试 · " : "正在连接 · ") +
+                  Math.floor((100 * offset) / limit) +
+                  "%";
+                try {
+                  const r = await fetch(
+                    "https://" + button.dataset.host + "/" + url,
+                    {
+                      headers: { Range: "bytes=" + offset + "-" + end },
+                      credentials: "omit",
+                      referrerPolicy: "no-referrer",
+                      signal: controller.signal,
+                    },
+                  );
+                  if (r.status !== 206 || !r.body) throw Error("range");
+                  const range = r.headers.get("Content-Range");
+                  if (
+                    range &&
+                    range !== "bytes " + offset + "-" + end + "/" + limit
+                  )
+                    throw Error("offset");
+                  const reader = r.body.getReader();
+                  while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    if (offset + value.length > end + 1) throw Error("length");
+                    bytes.set(value, offset);
+                    offset += value.length;
+                    reset();
+                    const speed =
+                      (offset - before) /
+                      1000 /
+                      Math.max(1, performance.now() - started);
+                    output.textContent =
+                      "已下载 " +
+                      Math.floor((100 * offset) / limit) +
+                      "% · " +
+                      speed.toFixed(2) +
+                      " MB/s";
+                  }
+                  if (offset !== end + 1) throw Error("short");
+                  failures = 0;
+                } catch (error) {
+                  controller.abort();
+                  if (++failures >= 3) throw error;
+                  await new Promise((resolve) =>
+                    setTimeout(resolve, 500 * failures),
+                  );
+                } finally {
+                  clearTimeout(timeout);
+                }
+              }
+              const digest = new Uint8Array(
+                await crypto.subtle.digest("SHA-256", bytes),
+              );
+              if (
+                Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join(
+                  "",
+                ) !== options.dataset.sha
+              ) {
+                offset = 0;
+                bytes = null;
+                throw Error("digest");
+              }
+              const link = document.createElement("a");
+              link.href = URL.createObjectURL(
+                new Blob([bytes], { type: "application/zip" }),
+              );
+              link.download = url.split("/").pop();
+              link.click();
+              setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+              output.textContent = "校验通过，请查看浏览器下载列表";
+              bytes = null;
+              offset = 0;
+            } catch {
+              output.textContent = offset
+                ? "已保留当前进度，可切换线路继续"
+                : "下载或校验失败，未保存文件。请重试或使用直连。";
+            } finally {
+              buttons.forEach((b) => (b.disabled = false));
             }
-            if (size !== limit) throw new Error();
-            const digest = new Uint8Array(
-              await crypto.subtle.digest("SHA-256", bytes),
-            );
-            if (
-              Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join(
-                "",
-              ) !== button.dataset.sha
-            )
-              throw new Error();
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(
-              new Blob([bytes], { type: "application/zip" }),
-            );
-            link.download = url.split("/").pop();
-            link.click();
-            setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-            output.textContent = "校验通过，请查看浏览器下载列表";
-          } catch {
-            controller.abort();
-            output.textContent =
-              "下载或校验失败，未保存文件。请重试或使用直连。";
-          } finally {
-            clearTimeout(timer);
-            button.disabled = false;
-          }
-        });
+          };
       }
-      const choices = document.querySelectorAll("[data-img]");
-      for (const choice of choices)
-        choice.addEventListener("click", () => {
-          for (const item of choices)
-            item.setAttribute("aria-pressed", String(choice === item));
-          const shot = document.querySelector("#screen");
-          shot.src = choice.dataset.img + ".png";
+      const choices = [...document.querySelectorAll("[data-img]")];
+      const shot = document.querySelector("#screen"),
+        view = document.querySelector("#view"),
+        play = document.querySelector("#autoplay");
+      const note = document.querySelector("#photo-status");
+      const loads = new Map();
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      let playing = !motion.matches,
+        current = 0,
+        ticket = 0,
+        timer,
+        hover = false;
+      function schedule() {
+        clearTimeout(timer);
+        const text = playing ? "暂停轮播" : "播放轮播";
+        play.title = text;
+        play.setAttribute("aria-label", text);
+        play.textContent = playing ? "Ⅱ" : "▶";
+        if (playing && !document.hidden && !hover)
+          timer = setTimeout(
+            () => show((current + 1) % choices.length, false),
+            5000,
+          );
+      }
+      function preload(i) {
+        if (!loads.has(i)) {
+          const name = choices[i].dataset.img;
+          loads.set(
+            i,
+            (async () => {
+              for (const ext of ["webp", "png"]) {
+                const img = new Image();
+                img.src = name + "." + ext;
+                try {
+                  await img.decode();
+                  return img;
+                } catch {}
+              }
+              loads.delete(i);
+              return null;
+            })(),
+          );
+        }
+        return loads.get(i);
+      }
+      async function show(index, manual) {
+        const request = ++ticket;
+        clearTimeout(timer);
+        note.textContent = manual ? "正在载入…" : "";
+        for (let n = 0; n < (manual ? 1 : choices.length); n++) {
+          const which = (index + n) % choices.length;
+          const img = await preload(which);
+          if (ticket !== request) return;
+          if (!img) continue;
+          current = which;
+          const choice = choices[which];
+          shot.src = img.src;
           shot.alt = "内置公开 CT 示例 · " + choice.textContent;
-          document.querySelector("#view").href = shot.src;
-        });
+          view.href = choice.dataset.img + ".png";
+          for (const item of choices)
+            item.setAttribute("aria-pressed", String(item === choice));
+          note.textContent = "";
+          schedule();
+          return;
+        }
+        note.textContent = "此图暂未加载，请点击图名重试。";
+        schedule();
+      }
+      choices.forEach((item, i) => {
+        preload(i);
+        item.onclick = () => show(i, true);
+      });
+      play.onclick = () => {
+        playing = !playing;
+        ++ticket;
+        note.textContent = "";
+        schedule();
+      };
+      view.onmouseenter = () => {
+        hover = true;
+        schedule();
+      };
+      view.onmouseleave = () => {
+        hover = false;
+        schedule();
+      };
+      document.addEventListener("visibilitychange", schedule);
+      motion.addEventListener("change", () => {
+        playing = !motion.matches;
+        schedule();
+      });
+      show(0, false);
     </script>
   </body>
 </html>
