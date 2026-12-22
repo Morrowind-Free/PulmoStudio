@@ -576,7 +576,7 @@
         const article = options.closest("article"),
           button = article.querySelector("button.cta"),
           url = options.querySelector("a").href,
-          output = options.nextElementSibling,
+          output = article.querySelector(".mirror-status"),
           bar = article.querySelector("progress"),
           limit = Number(options.dataset.size);
         const hosts = ["github.com", "gh-proxy.org", "gh-proxy.com"];
