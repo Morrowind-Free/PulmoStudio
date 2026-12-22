@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>肺境 PulmoStudio · Windows 版下载</title>
+    <meta
+      name="description"
+      content="浏览公开胸部 CT 三维示例，探索肺段、亚肺段候选与气道血管。下载 Windows 体验版或完整版。"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: #07111e;
+        color: #eef6ff;
+        color-scheme: dark;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.7 system-ui,
+          "Microsoft YaHei",
+          sans-serif;
+        background: radial-gradient(
+          ellipse at 72% 24%,
+          #10334788,
+          transparent 54%
+        );
+      }
+      a {
+        color: #62e1d7;
+        text-underline-offset: 4px;
+      }
+      main,
+      header,
+      footer {
+        width: min(1220px, 91%);
+        margin: auto;
+      }
+      header,
+      nav,
+      .brand,
+      .switch,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 22px 0;
+        border-bottom: 1px solid #203345;
+      }
+      .brand {
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 650;
+      }
+      .brand svg {
+        width: 40px;
+      }
+      nav {
+        font-size: 14px;
+      }
+      nav a,
+      footer a {
+        text-decoration: none;
+        color: #b8cddd;
+      }
+      nav a:hover,
+      footer a:hover {
+        color: #67ead9;
+      }
+      section {
+        padding: 48px 0;
+      }
+      #intro {
+        display: grid;
+        grid-template-columns: 0.82fr 1.45fr;
+        align-items: center;
+        gap: 5%;
+        padding-top: 76px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(36px, 4vw, 54px);
+        letter-spacing: -1px;
+        line-height: 1.23;
+        margin: 18px 0 22px;
+      }
+      h2 {
+        line-height: 1.4;
+        font-size: 30px;
+        margin-bottom: 22px;
+      }
+      h3 {
+        font-size: 23px;
+        line-height: 1.4;
+      }
+      .eyebrow {
+        color: #56dcd3;
+        font-size: 13px;
+        font-weight: 650;
+        letter-spacing: 1.6px;
+      }
+      p,
+      details {
+        color: #b0c4d6;
+      }
+      #intro p {
+        max-width: 27em;
+      }
+      figure {
+        min-width: 0;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid #31495f;
+        box-shadow: 0 20px 45px #0004;
+        aspect-ratio: 1366 / 768;
+      }
+      figure a {
+        display: block;
+      }
+      .switch {
+        justify-content: center;
+        gap: 5px;
+        margin-top: 15px;
+      }
+      .switch button {
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 20px;
+        color: #9ab1c8;
+        font: inherit;
+        font-size: 14px;
+        padding: 5px 16px;
+        cursor: pointer;
+      }
+      .switch [aria-pressed="true"] {
+        background: #133c43;
+        border-color: #265759;
+        color: #8ff7e4;
+      }
+      .cta {
+        margin-top: 28px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: #56e1d1;
+        color: #082328;
+        padding: 12px 26px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 650;
+        justify-content: center;
+      }
+      .cta:hover {
+        filter: brightness(1.12);
+      }
+      #download {
+        border-top: 1px solid #213245;
+        margin-top: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      article {
+        display: flex;
+        flex-direction: column;
+        padding: 30px;
+        border: 1px solid #2a4055;
+        border-radius: 18px;
+        background: #0e1e2e;
+      }
+      article:first-child {
+        background: linear-gradient(115deg, #102c36, #0d202d);
+        border-color: #2a545a;
+      }
+      article p {
+        margin-top: 14px;
+        flex: 1;
+      }
+      article small {
+        color: #9eafc0;
+        margin-top: 12px;
+        text-align: center;
+      }
+      article .cta {
+        width: 100%;
+      }
+      article + article .cta {
+        color: #bcdcff;
+        background: #17395e;
+        border: 1px solid #2a5278;
+      }
+      .note {
+        font-size: 14px;
+        margin: 18px 0;
+        color: #a5bcd1;
+      }
+      .warning {
+        color: #e2c899;
+        font-size: 14px;
+        margin-top: 22px;
+      }
+      #help {
+        padding-top: 10px;
+      }
+      details {
+        border-top: 1px solid #223548;
+        padding: 18px 0;
+      }
+      summary {
+        color: #e0edf6;
+        font-weight: 550;
+        cursor: pointer;
+      }
+      details p {
+        margin: 12px 0 0;
+      }
+      footer {
+        border-bottom: none;
+        border-top: 1px solid #263a4c;
+        font-size: 13px;
+        color: #9bb3c9;
+        flex-wrap: wrap;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #83ffe4;
+        outline-offset: 4px;
+      }
+      @media (max-width: 880px) {
+        #intro,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        #intro {
+          gap: 34px;
+          padding-top: 44px;
+        }
+        h1 br {
+          display: none;
+        }
+        #intro p {
+          max-width: none;
+        }
+        section {
+          padding: 30px 0;
+        }
+        header,
+        .brand,
+        nav {
+          gap: 12px;
+        }
+        .brand {
+          font-size: 15px;
+        }
+        .brand svg {
+          width: 30px;
+        }
+        .switch button {
+          padding: 5px 10px;
+        }
+        article {
+          padding: 22px;
+        }
+        nav a:last-child {
+          display: none;
+        }
+        footer {
+          gap: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="0 0 40 40"
+          fill="#105360"
+          stroke="#57e4dc"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M16 10C12 5 2 22 3 31Q4 37 15 31Q17 30 17 27V15Z" />
+          <path
+            fill="#174570"
+            stroke="#56c3ff"
+            d="M24 10C28 5 38 22 37 31Q36 37 25 31Q23 30 23 27V15Z"
+          />
+          <path
+            stroke="#b0f7ff"
+            fill="none"
+            d="M20 4V15L10 25M20 15L30 25M13 22V18M27 22V18"
+          /></svg
+        >肺境 PulmoStudio
+      </div>
+      <nav>
+        <a href="#download">下载</a><a href="#help">使用说明</a
+        ><a href="https://github.com/Morrowind-Free/PulmoStudio/releases"
+          >版本记录 ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section id="intro">
+        <div>
+          <div class="eyebrow">WINDOWS x64　/　V1.0.0</div>
+          <h1>从胸部 CT<br />看见肺内结构</h1>
+          <p>
+            旋转双肺模型，逐层查看气道与血管。点选肺段或亚肺段候选区，在轴位、冠状位和矢状位切片上同步定位。
+          </p>
+          <a class="cta" href="#download">选择下载版本 ↓</a>
+          <p class="warning">仅供研究与教学。分区为算法估计，未经临床验证。</p>
+        </div>
+        <figure>
+          <a id="view" href="segments.png" target="_blank" rel="noopener"
+            ><img
+              id="screen"
+              src="segments.png"
+              alt="内置公开 CT 示例的肺段分区与切片联动"
+          /></a>
+          <div class="switch" aria-label="公开示例实拍">
+            <button aria-pressed="true" data-img="segments">肺段分区</button
+            ><button aria-pressed="false" data-img="vessels">气道与血管</button
+            ><button aria-pressed="false" data-img="planes">多平面联动</button>
+          </div>
+        </figure>
+      </section>
+      <section id="download">
+        <h2>选择下载版本</h2>
+        <div class="grid">
+          <article>
+            <h3>体验版</h3>
+            <p>
+              先用公开示例探索 18 个肺段候选和 36
+              个亚肺段候选。无需授权、联网或自备影像。激活后自动下载重建引擎，直接升级为完整版。
+            </p>
+            <a
+              class="cta"
+              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.0/PulmoStudio-Preview-x64.zip"
+              >↓ 下载体验版</a
+            ><small>ZIP · 约 123 MB　/　激活后下载引擎</small>
+          </article>
+          <article>
+            <h3>完整版 · 在线包</h3>
+            <p>
+              首次运行即从 GitHub
+              自动下载重建引擎，可在等待时浏览示例。引擎就绪并激活后，导入 DICOM
+              即可进行本地分割与三维重建。
+            </p>
+            <a
+              class="cta"
+              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.0/PulmoStudio-Full-x64.zip"
+              >↓ 下载完整版</a
+            ><small>ZIP · 约 123 MB　/　首次启动下载引擎</small>
+          </article>
+        </div>
+        <div class="note">
+          两版使用相同的重建引擎，约 3.31 GB。请在系统盘预留 10 GB
+          空间。支持暂停与续传，同一 Windows 账户只需下载一次。<a
+            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.0/SHA256SUMS.txt"
+            >查看 SHA-256 校验值</a
+          >
+        </div>
+      </section>
+      <section id="help">
+        <h2>使用说明</h2>
+        <details open>
+          <summary>下载后怎样打开？</summary>
+          <p>
+            在 64 位 Windows 上完整解压 ZIP，进入 PulmoStudio 文件夹，双击
+            PulmoStudio.exe。请保留所有文件，使用支持 WebGL 2 的 Edge
+            或现代浏览器。无需另装 Python 或 CUDA 工具包。未签名的程序可能触发
+            Windows 安全提示，请核对来源与文件校验值。
+          </p>
+        </details>
+        <details>
+          <summary>怎样激活并导入自己的影像？</summary>
+          <p>
+            点击右上角锁形按钮，复制设备码，通过获取软件授权的渠道联系发行方。请勿在公开讨论区发送设备码、授权码或影像。将收到的授权码粘贴到授权窗口并确认。引擎就绪后选择“导入
+            DICOM”，打开标准轴位单帧 CT 文件夹。授权有效期可在授权窗口查询。
+          </p>
+        </details>
+        <details>
+          <summary>下载中断，或需要更换版本怎么办？</summary>
+          <p>
+            在软件右上角查看下载进度，网络恢复后点击继续下载。已激活的体验版会自动升级，无需再下完整版。引擎准备好后即可离线使用。未检测到可用的
+            CUDA 显卡时使用 CPU，处理时间会更长。
+          </p>
+        </details>
+        <details>
+          <summary>影像如何保存？示例来自哪里？</summary>
+          <p>
+            重建在用户设备上完成，影像、设备码与授权码不会随组件下载请求上传。重建缓存包含影像信息，请妥善管理并限制访问。内置示例由
+            <a href="https://huggingface.co/datasets/haifan-gong/BronAtlas"
+              >BronAtlas</a
+            >
+            中的 LIDC31 公开影像生成，切片经过降采样。数据来源为
+            <a href="https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX"
+              >Armato III 等，LIDC-IDRI，TCIA，2015</a
+            >，按
+            <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>
+            署名。第三方组件和数据说明详见下载包中的 NOTICE.md。
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>肺境 PulmoStudio　·　专有软件</span
+      ><span>不可用于诊断或手术规划</span
+      ><a href="https://github.com/Morrowind-Free/PulmoStudio"
+        >GitHub 发布仓库 ↗</a
+      >
+    </footer>
+    <script>
+      const choices = document.querySelectorAll("[data-img]");
+      for (const choice of choices)
+        choice.addEventListener("click", () => {
+          for (const item of choices)
+            item.setAttribute("aria-pressed", String(choice === item));
+          const shot = document.querySelector("#screen");
+          shot.src = choice.dataset.img + ".png";
+          shot.alt = "内置公开 CT 示例 · " + choice.textContent;
+          document.querySelector("#view").href = shot.src;
+        });
+    </script>
+  </body>
+</html>
