@@ -2,6 +2,10 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307111e'/%3E%3Cpath d='M16 5v9m0 0-7 6m7-6 7 6' stroke='%2344d9ca' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>肺境 PulmoStudio · Windows 版下载</title>
     <meta
@@ -493,7 +497,7 @@
         <details>
           <summary>GitHub 直连不稳定怎么办？</summary>
           <p>
-            下载客户端时，可在上方选择分段加速或备用下载。浏览器会向所选第三方镜像
+            下载客户端时，可在上方选择分段加速或备用下载。暂停后可在这两条线路间切换，刷新或关闭页面会丢失进度。浏览器会向所选第三方镜像
             请求公开文件，按本页提供的 SHA-256
             校验后才会保存。第三方可以看到网络地址与下载请求，服务可用性因网络而异。
           </p>
@@ -566,11 +570,20 @@
         const url = options.closest("article").querySelector("a.cta").href;
         const limit = Number(options.dataset.size);
         let bytes,
-          offset = 0;
+          offset = 0,
+          active = null;
         for (const button of buttons)
           button.onclick = async () => {
             if (button.disabled) return;
-            buttons.forEach((b) => (b.disabled = true));
+            if (active) {
+              active.paused = true;
+              active.controller?.abort();
+              return;
+            }
+            const label = button.textContent;
+            active = { paused: false };
+            buttons.forEach((b) => (b.disabled = b !== button));
+            button.textContent = "暂停下载";
             try {
               if (!crypto.subtle) throw Error("crypto");
               bytes ||= new Uint8Array(limit);
@@ -578,9 +591,11 @@
               const started = performance.now(),
                 before = offset;
               while (offset < limit) {
+                if (active.paused) throw Error("pause");
                 const end = Math.min(limit, offset + 4 * 1024 * 1024) - 1;
                 const controller = new AbortController();
-                let timeout;
+                active.controller = controller;
+                let timeout, slow;
                 const reset = () => {
                   clearTimeout(timeout);
                   timeout = setTimeout(() => controller.abort(), 14000);
@@ -610,11 +625,19 @@
                   const reader = r.body.getReader();
                   while (true) {
                     const { value, done } = await reader.read();
+                    if (active.paused) throw Error("pause");
                     if (done) break;
                     if (offset + value.length > end + 1) throw Error("length");
                     bytes.set(value, offset);
                     offset += value.length;
                     reset();
+                    // One slow-link retry per range. Keep every byte already read.
+                    if (!slow && failures === 0) {
+                      const mark = offset;
+                      slow = setTimeout(() => {
+                        if (offset - mark < 15 * 96 * 1024) controller.abort();
+                      }, 15000);
+                    }
                     const speed =
                       (offset - before) /
                       1000 /
@@ -630,14 +653,17 @@
                   failures = 0;
                 } catch (error) {
                   controller.abort();
-                  if (++failures >= 3) throw error;
+                  if (active.paused || ++failures >= 3) throw error;
                   await new Promise((resolve) =>
                     setTimeout(resolve, 500 * failures),
                   );
                 } finally {
                   clearTimeout(timeout);
+                  clearTimeout(slow);
                 }
               }
+              button.disabled = true;
+              output.textContent = "正在校验文件…";
               const digest = new Uint8Array(
                 await crypto.subtle.digest("SHA-256", bytes),
               );
@@ -661,10 +687,16 @@
               bytes = null;
               offset = 0;
             } catch {
-              output.textContent = offset
-                ? "已保留当前进度，可切换线路继续"
-                : "下载或校验失败，未保存文件。请重试或使用直连。";
+              output.textContent = active.paused
+                ? "已暂停 " +
+                  Math.floor((100 * offset) / limit) +
+                  "% · 可选任一镜像继续，请勿刷新"
+                : offset
+                  ? "已保留当前进度，可切换线路继续"
+                  : "下载或校验失败，未保存文件。请重试或使用直连。";
             } finally {
+              active = null;
+              button.textContent = label;
               buttons.forEach((b) => (b.disabled = false));
             }
           };
