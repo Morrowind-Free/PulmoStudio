@@ -204,10 +204,28 @@
         margin-top: 12px;
         text-align: center;
       }
+      article progress {
+        width: 100%;
+        height: 6px;
+        accent-color: #56e1d1;
+      }
       article .cta {
+        font: inherit;
+        font-weight: 650;
+        border: 0;
+        cursor: pointer;
         width: 100%;
       }
-      article + article .cta {
+      article + article progress {
+        width: 100%;
+        height: 6px;
+        accent-color: #56e1d1;
+      }
+      article .cta {
+        font: inherit;
+        font-weight: 650;
+        border: 0;
+        cursor: pointer;
         color: #bcdcff;
         background: #17395e;
         border: 1px solid #2a5278;
@@ -353,9 +371,7 @@
       .options .mirror {
         margin: 12px 0 4px;
       }
-      .options button:first-child {
-        font-weight: 650;
-      }
+
       .mirror-status {
         min-height: 24px;
       }
@@ -394,7 +410,7 @@
     <main>
       <section id="intro">
         <div>
-          <div class="eyebrow">WINDOWS x64　/　V1.0.2</div>
+          <div class="eyebrow">WINDOWS x64　/　V1.0.3</div>
           <h1>从胸部 CT<br />看见肺内结构</h1>
           <p>
             旋转双肺模型，逐层查看气道与血管。点选肺段或亚肺段候选区，在轴位、冠状位和矢状位切片上同步定位。
@@ -437,57 +453,51 @@
               先用公开示例探索 18 个肺段候选和 36
               个亚肺段候选。无需授权、联网或自备影像。激活后自动下载重建引擎，直接升级为完整版。
             </p>
-            <a
-              class="cta"
-              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.2/PulmoStudio-Preview-x64.zip"
-              >↓ 下载体验版</a
+            <button class="cta" type="button">↓ 智能下载</button
             ><small>ZIP · 约 123 MB　/　激活后下载引擎</small>
             <div
               class="options"
-              data-sha="1943c941ad8918c9775d8adf0b924a6fd92ad1054fda95df1d4266d4e70a3bbb"
-              data-size="122892299"
+              data-sha="a7d68496762a1c92d55396b1f3dbf6cc48ce2905da7b641319eafcba7254bed9"
+              data-size="122902635"
             >
-              <button class="mirror" type="button" data-host="gh-proxy.org">
-                分段加速下载
-              </button>
-              <button class="mirror" type="button" data-host="gh-proxy.com">
-                备用下载
-              </button>
+              <a
+                class="mirror"
+                href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.3/PulmoStudio-Preview-x64.zip"
+                >GitHub 直连</a
+              >
             </div>
+            <progress hidden max="1" value="0"></progress>
             <span class="mirror-status" role="status"></span>
           </article>
           <article>
             <h3>完整版 · 在线包</h3>
             <p>
-              首次运行即从 GitHub
-              自动下载重建引擎，可在等待时浏览示例。引擎就绪并激活后，导入 DICOM
-              即可进行本地分割与三维重建。
+              首次运行即智能下载重建引擎，可在等待时浏览示例。引擎就绪并激活后，导入
+              DICOM 即可进行本地分割与三维重建。
             </p>
-            <a
-              class="cta"
-              href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.2/PulmoStudio-Full-x64.zip"
-              >↓ 下载完整版</a
+            <button class="cta" type="button">↓ 智能下载</button
             ><small>ZIP · 约 123 MB　/　首次启动下载引擎</small>
             <div
               class="options"
-              data-sha="24e389c1d3d049ec801be6e9daea8d2cc2b8de1252bef6239774772047b75cc3"
-              data-size="122892444"
+              data-sha="9737ee9f50e78f29d80b4999aed7798585624fc7445b09730e02663ab1dd236e"
+              data-size="122902780"
             >
-              <button class="mirror" type="button" data-host="gh-proxy.org">
-                分段加速下载
-              </button>
-              <button class="mirror" type="button" data-host="gh-proxy.com">
-                备用下载
-              </button>
+              <a
+                class="mirror"
+                href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.3/PulmoStudio-Full-x64.zip"
+                >GitHub 直连</a
+              >
             </div>
+            <progress hidden max="1" value="0"></progress>
             <span class="mirror-status" role="status"></span>
           </article>
         </div>
         <div class="note">
-          直连慢时，可选分段加速（gh-proxy.org）或备用下载（gh-proxy.com）。两条第三方线路均在保存前校验文件。<br />重建引擎约
+          智能下载会自动比较 GitHub 与第三方
+          gh-proxy.org、gh-proxy.com，遇到停滞时换线续传，校验通过后保存。<br />重建引擎约
           3.31 GB。下载、解压和引擎文件均保存在程序旁的 runtime
           文件夹。请在软件所在盘预留 10 GB。<a
-            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.2/SHA256SUMS.txt"
+            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.3/SHA256SUMS.txt"
             >查看 SHA-256 校验值</a
           >
         </div>
@@ -495,15 +505,14 @@
       <section id="help">
         <h2>使用说明</h2>
         <details>
-          <summary>GitHub 直连不稳定怎么办？</summary>
+          <summary>智能下载如何选择线路？</summary>
           <p>
-            下载客户端时，可在上方选择分段加速或备用下载。暂停后可在这两条线路间切换，刷新或关闭页面会丢失进度。浏览器会向所选第三方镜像
-            请求公开文件，按本页提供的 SHA-256
-            校验后才会保存。第三方可以看到网络地址与下载请求，服务可用性因网络而异。
+            点击智能下载后，浏览器会向 GitHub
+            和两家第三方镜像请求少量公开文件数据，自动选择响应快的可用线路。持续低速、停滞或断线时会重新测速，从已有进度继续。下载期间请保持页面打开，刷新或关闭页面会丢失网页下载进度。若浏览器限制跨站下载，可使用
+            GitHub 直连。
           </p>
           <p>
-            在软件中点击右上角的下载进度，选择“暂停下载”，然后点击“分段加速 ·
-            gh-proxy.org”或选择备用线路。已下载的分块会重新校验并复用。如果无法联网，可向发行方索取离线完整包。
+            完整版首次启动或体验版激活后，引擎也会自动选择线路。线路提供方可以看到网络地址和公开文件请求。点击软件右上角下载进度，可查看速度、暂停或继续。已下载的分块会重新校验并复用。如果无法联网，可向发行方索取离线完整包。
           </p>
         </details>
         <details>
@@ -563,143 +572,215 @@
       >
     </footer>
     <script>
-      // A stalled request only retries the current range. No mirror is contacted until selected.
       for (const options of document.querySelectorAll(".options")) {
-        const output = options.nextElementSibling;
-        const buttons = [...options.querySelectorAll(".mirror")];
-        const url = options.closest("article").querySelector("a.cta").href;
-        const limit = Number(options.dataset.size);
-        let bytes,
-          offset = 0,
-          active = null;
-        for (const button of buttons)
-          button.onclick = async () => {
-            if (button.disabled) return;
-            if (active) {
-              active.paused = true;
-              active.controller?.abort();
-              return;
-            }
-            const label = button.textContent;
-            active = { paused: false };
-            buttons.forEach((b) => (b.disabled = b !== button));
-            button.textContent = "暂停下载";
+        const article = options.closest("article"),
+          button = article.querySelector("button.cta"),
+          url = options.querySelector("a").href,
+          output = options.nextElementSibling,
+          bar = article.querySelector("progress"),
+          limit = Number(options.dataset.size);
+        const hosts = ["github.com", "gh-proxy.org", "gh-proxy.com"];
+        let active = null,
+          bytes,
+          offset = 0;
+        function progress(text) {
+          bar.hidden = false;
+          bar.value = offset / limit;
+          output.textContent = text;
+        }
+        button.onclick = async () => {
+          if (active) {
+            active.abort();
+            return;
+          }
+          const signal = (active = new AbortController()).signal;
+          button.textContent = "暂停下载";
+          let host,
+            skip,
+            failures = 0,
+            baseline = 0;
+          const pct = () => Math.floor((offset * 100) / limit) + "%";
+          async function get(h, start, end, parent, onData) {
+            const controller = new AbortController(),
+              abort = () => controller.abort();
+            parent.addEventListener("abort", abort);
+            let timer,
+              slow,
+              mark = start,
+              cursor = start;
+            const reset = () => {
+              clearTimeout(timer);
+              timer = setTimeout(abort, 8000);
+            };
+            reset();
             try {
-              if (!crypto.subtle) throw Error("crypto");
-              bytes ||= new Uint8Array(limit);
-              let failures = 0;
-              const started = performance.now(),
-                before = offset;
-              while (offset < limit) {
-                if (active.paused) throw Error("pause");
-                const end = Math.min(limit, offset + 4 * 1024 * 1024) - 1;
-                const controller = new AbortController();
-                active.controller = controller;
-                let timeout, slow;
-                const reset = () => {
-                  clearTimeout(timeout);
-                  timeout = setTimeout(() => controller.abort(), 14000);
-                };
+              parent.throwIfAborted();
+              if (!onData) slow = setTimeout(abort, 12000);
+              const response = await fetch(
+                h === "github.com" ? url : "https://" + h + "/" + url,
+                {
+                  credentials: "omit",
+                  referrerPolicy: "no-referrer",
+                  cache: "no-store",
+                  headers: { Range: "bytes=" + start + "-" + end },
+                  signal: controller.signal,
+                },
+              );
+              const range = response.headers.get("Content-Range");
+              if (
+                response.status !== 206 ||
+                !response.body ||
+                (range && range !== "bytes " + start + "-" + end + "/" + limit)
+              )
+                throw Error("Invalid range");
+              const reader = response.body.getReader(),
+                probe = onData ? null : new Uint8Array(end - start + 1);
+              while (true) {
+                const { value, done } = await reader.read();
+                controller.signal.throwIfAborted();
+                if (done) break;
+                if (cursor + value.length > end + 1) throw Error("Overflow");
+                if (probe) probe.set(value, cursor - start);
+                else onData(value);
+                cursor += value.length;
                 reset();
-                output.textContent =
-                  (failures ? "正在重试 · " : "正在连接 · ") +
-                  Math.floor((100 * offset) / limit) +
-                  "%";
-                try {
-                  const r = await fetch(
-                    "https://" + button.dataset.host + "/" + url,
-                    {
-                      headers: { Range: "bytes=" + offset + "-" + end },
-                      credentials: "omit",
-                      referrerPolicy: "no-referrer",
-                      signal: controller.signal,
-                    },
+                if (onData && !slow)
+                  slow = setInterval(() => {
+                    const speed = (cursor - mark) / 10;
+                    if (
+                      cursor <= end &&
+                      speed < Math.max(96 * 1024, baseline * 0.18)
+                    )
+                      abort();
+                    baseline = baseline ? 0.6 * baseline + 0.4 * speed : speed;
+                    mark = cursor;
+                  }, 10000);
+              }
+              if (cursor !== end + 1) throw Error("Short range");
+              return probe;
+            } finally {
+              clearTimeout(timer);
+              clearInterval(slow);
+              parent.removeEventListener("abort", abort);
+              abort();
+            }
+          }
+          async function choose() {
+            progress(
+              (offset || failures ? "正在自动换线 · " : "正在测速 · ") + pct(),
+            );
+            const group = new AbortController(),
+              stop = () => group.abort();
+            signal.addEventListener("abort", stop);
+            const start = offset,
+              end = Math.min(start + 262144, limit) - 1;
+            const candidates = hosts.filter((h) => h !== skip);
+            skip = null;
+            try {
+              signal.throwIfAborted();
+              return await Promise.any(
+                candidates.map(async (h) => ({
+                  h,
+                  data: await get(h, start, end, group.signal),
+                })),
+              );
+            } finally {
+              stop();
+              signal.removeEventListener("abort", stop);
+            }
+          }
+          try {
+            if (!crypto.subtle) throw Error("crypto");
+            bytes ||= new Uint8Array(limit);
+            let began, base;
+            const append = (data) => {
+              bytes.set(data, offset);
+              offset += data.length;
+              const rate =
+                (offset - base) / 1000 / Math.max(1, performance.now() - began);
+              progress(
+                host + " · " + pct() + " · " + rate.toFixed(2) + " MB/s",
+              );
+            };
+            while (offset < limit) {
+              signal.throwIfAborted();
+              try {
+                if (!host) {
+                  began = performance.now();
+                  base = offset;
+                  baseline = 0;
+                  const pick = await choose();
+                  signal.throwIfAborted();
+                  host = pick.h;
+                  append(pick.data);
+                } else
+                  await get(
+                    host,
+                    offset,
+                    Math.min(offset + 4194304, limit) - 1,
+                    signal,
+                    append,
                   );
-                  if (r.status !== 206 || !r.body) throw Error("range");
-                  const range = r.headers.get("Content-Range");
-                  if (
-                    range &&
-                    range !== "bytes " + offset + "-" + end + "/" + limit
-                  )
-                    throw Error("offset");
-                  const reader = r.body.getReader();
-                  while (true) {
-                    const { value, done } = await reader.read();
-                    if (active.paused) throw Error("pause");
-                    if (done) break;
-                    if (offset + value.length > end + 1) throw Error("length");
-                    bytes.set(value, offset);
-                    offset += value.length;
-                    reset();
-                    // One slow-link retry per range. Keep every byte already read.
-                    if (!slow && failures === 0) {
-                      const mark = offset;
-                      slow = setTimeout(() => {
-                        if (offset - mark < 15 * 96 * 1024) controller.abort();
-                      }, 15000);
-                    }
-                    const speed =
-                      (offset - before) /
-                      1000 /
-                      Math.max(1, performance.now() - started);
-                    output.textContent =
-                      "已下载 " +
-                      Math.floor((100 * offset) / limit) +
-                      "% · " +
-                      speed.toFixed(2) +
-                      " MB/s";
-                  }
-                  if (offset !== end + 1) throw Error("short");
-                  failures = 0;
-                } catch (error) {
-                  controller.abort();
-                  if (active.paused || ++failures >= 3) throw error;
-                  await new Promise((resolve) =>
-                    setTimeout(resolve, 500 * failures),
-                  );
-                } finally {
-                  clearTimeout(timeout);
-                  clearTimeout(slow);
+                failures = 0;
+              } catch (e) {
+                signal.throwIfAborted();
+                skip = host;
+                host = null;
+                if (++failures >= 7) throw e;
+                if (failures > 1) {
+                  progress("暂时无法连接，正在自动重试 · " + pct());
+                  await new Promise((resolve) => {
+                    const finish = () => {
+                      clearTimeout(t);
+                      signal.removeEventListener("abort", finish);
+                      resolve();
+                    };
+                    const t = setTimeout(
+                      finish,
+                      Math.min(8000, 500 * 2 ** (failures - 1)),
+                    );
+                    signal.addEventListener("abort", finish);
+                  });
                 }
               }
-              button.disabled = true;
-              output.textContent = "正在校验文件…";
-              const digest = new Uint8Array(
-                await crypto.subtle.digest("SHA-256", bytes),
-              );
-              if (
-                Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join(
-                  "",
-                ) !== options.dataset.sha
-              ) {
-                offset = 0;
-                bytes = null;
-                throw Error("digest");
-              }
-              const link = document.createElement("a");
-              link.href = URL.createObjectURL(
-                new Blob([bytes], { type: "application/zip" }),
-              );
-              link.download = url.split("/").pop();
-              link.click();
-              setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-              output.textContent = "校验通过，请查看浏览器下载列表";
-              bytes = null;
-              offset = 0;
-            } catch {
-              output.textContent = active.paused
-                ? "已暂停 " +
-                  Math.floor((100 * offset) / limit) +
-                  "% · 可选任一镜像继续，请勿刷新"
-                : offset
-                  ? "已保留当前进度，可切换线路继续"
-                  : "下载或校验失败，未保存文件。请重试或使用直连。";
-            } finally {
-              active = null;
-              button.textContent = label;
-              buttons.forEach((b) => (b.disabled = false));
             }
-          };
+            button.disabled = true;
+            progress("正在校验文件…");
+            const hash = Array.from(
+              new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+              (b) => b.toString(16).padStart(2, "0"),
+            ).join("");
+            if (hash !== options.dataset.sha) {
+              offset = 0;
+              bytes = null;
+              throw Error("digest");
+            }
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(
+              new Blob([bytes], { type: "application/zip" }),
+            );
+            link.download = url.split("/").pop();
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+            progress("校验通过，请查看浏览器下载列表");
+            bytes = null;
+            offset = 0;
+          } catch (e) {
+            progress(
+              signal.aborted
+                ? "已暂停 · " + pct() + "，请勿刷新页面"
+                : e.message === "digest"
+                  ? "校验失败，文件未保存。请重新下载。"
+                  : offset
+                    ? "暂时无法连接，已保留 " + pct() + "，可继续下载"
+                    : "智能下载暂不可用，请重试或使用 GitHub 直连",
+            );
+          } finally {
+            active = null;
+            button.disabled = false;
+            button.textContent = offset ? "继续智能下载" : "↓ 智能下载";
+          }
+        };
       }
       const choices = [...document.querySelectorAll("[data-img]")];
       const shot = document.querySelector("#screen"),
