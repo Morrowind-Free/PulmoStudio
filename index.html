@@ -10,7 +10,7 @@
     <title>肺境 PulmoStudio · Windows 版下载</title>
     <meta
       name="description"
-      content="浏览公开胸部 CT 三维示例，探索肺段、亚肺段候选与气道血管。下载 Windows 体验版或完整版。"
+      content="浏览公开胸部 CT 三维示例，探索肺段、亚肺段候选与气道血管。免费下载 Windows 体验版，或咨询单设备个人授权。"
     />
     <style>
       * {
@@ -71,11 +71,20 @@
         font-size: 14px;
       }
       nav a,
+      nav button,
       footer a {
         text-decoration: none;
         color: #b8cddd;
       }
+      nav button {
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+      }
       nav a:hover,
+      nav button:hover,
       footer a:hover {
         color: #67ead9;
       }
@@ -426,19 +435,20 @@
       </div>
       <nav>
         <a href="#download">下载</a><a href="#help">使用说明</a>
+        <button type="button" data-contact="suggestion">联系与反馈</button>
         <!-- history-nav --><!-- /history-nav -->
       </nav>
     </header>
     <main>
       <section id="intro">
         <div>
-          <div class="eyebrow">WINDOWS x64　/　V1.0.6</div>
+          <div class="eyebrow">WINDOWS x64　/　V1.1.0</div>
           <h1>从胸部 CT<br />看见肺内结构</h1>
           <p>
             旋转双肺模型，逐层查看气道与血管。点选肺段或亚肺段候选区，在轴位、冠状位和矢状位切片上同步定位。
           </p>
-          <a class="cta" href="#download">选择下载版本 ↓</a>
-          <p class="warning">仅供研究与教学。分区为算法估计，未经临床验证。</p>
+          <a class="cta" href="#download">免费体验 ↓</a>
+          <p class="warning">仅限个人研究。分区为算法估计，未经临床验证，不可用于诊断或手术规划。</p>
         </div>
         <figure aria-label="工作站示例" aria-roledescription="轮播">
           <a id="view" href="segments.png" target="_blank" rel="noopener"
@@ -467,24 +477,24 @@
         </figure>
       </section>
       <section id="download">
-        <h2>选择下载版本</h2>
+        <h2>免费体验与个人授权</h2>
         <div class="grid">
           <article>
-            <h3>体验版</h3>
+            <h3>免费体验</h3>
             <p>
               先用公开示例探索 18 个肺段候选和 36
-              个亚肺段候选。无需授权、联网或自备影像。激活后自动下载重建引擎，直接升级为完整版。
+              个亚肺段候选。无需授权、联网或自备影像。
             </p>
             <button class="cta" type="button">↓ 智能下载</button
-            ><small>ZIP · 约 123 MB　/　激活后下载引擎</small>
+            ><small>ZIP · 约 124 MB</small>
             <div
               class="options"
-              data-sha="6d89d1b7f5f32a7a6b46f9347aa3a28db984d2fa494fcdae34fdbe0399f346d9"
-              data-size="122909979"
+              data-sha="1f4de5f82c374472ad66afc95bb8a74dc6c149bd5ec49aab1b4adf71abbd22c8"
+              data-size="123705378"
             >
               <a
                 class="mirror"
-                href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.6/PulmoStudio-Preview-x64.zip"
+                href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.1.0/PulmoStudio-Preview-x64.zip"
                 >GitHub 直连</a
               >
             </div>
@@ -492,33 +502,21 @@
             <span class="mirror-status" role="status"></span>
           </article>
           <article>
-            <h3>完整版 · 在线包</h3>
+            <h3>单设备个人授权</h3>
             <p>
-              首次运行即智能下载重建引擎，可在等待时浏览示例。引擎就绪并激活后，导入
-              DICOM 即可进行本地分割与三维重建。
+              <strong style="font-size:1.25em;color:#56e1d1">299 元／年</strong>　授权后软件内自动下载约 3.31 GB
+              重建引擎，可导入自备 DICOM 做本地分割与三维重建。标准授权首次激活及之后每
+              30 天需联网验证。如需离线验证，可联系申请。授权期内可获取更新。
             </p>
-            <button class="cta" type="button">↓ 智能下载</button
-            ><small>ZIP · 约 123 MB　/　首次启动下载引擎</small>
-            <div
-              class="options"
-              data-sha="e5df7931679013594257ad86eee42ba9cfa8bf8a87f6e1624ff78b3c9be7b4cf"
-              data-size="122910124"
-            >
-              <a
-                class="mirror"
-                href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.6/PulmoStudio-Full-x64.zip"
-                >GitHub 直连</a
-              >
-            </div>
-            <progress hidden max="1" value="0"></progress>
-            <span class="mirror-status" role="status"></span>
+            <button class="cta" type="button" data-contact="purchase">购买咨询</button
+            ><small>单设备 · 个人研究用途</small>
           </article>
         </div>
         <div class="note">
           智能下载会自动选择可用线路，下载期间请保持页面打开。线路由 GitHub
           和第三方 gh-proxy.org、gh-proxy.com 提供。<br />重建引擎约 3.31
           GB，保存在软件所在目录。请在该盘预留 10 GB。<a
-            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.0.6/SHA256SUMS.txt"
+            href="https://github.com/Morrowind-Free/PulmoStudio/releases/download/v1.1.0/SHA256SUMS.txt"
             >查看 SHA-256 校验值</a
           >
         </div>
@@ -528,7 +526,7 @@
         <h2>使用说明</h2>
         <details>
           <summary>遇到激活或运行问题怎么办？</summary>
-          <p>点击错误提示旁的“查看诊断报告”，或从软件右上角的使用说明进入。可先查看内容，自愿选择仅导出或同意发送。报告不含影像、设备码或授权码。确认发送后，报告加密经 Cloudflare 转交发行方并保存至 GitHub 私有仓库。网络服务商可见连接地址和时间。若未收到回执，可将导出的报告通过原支持渠道交给发行方。</p>
+          <p>点击错误提示旁的“查看诊断报告”，或从软件右上角的使用说明进入。可先查看内容，自愿选择仅导出或同意发送。报告不含影像、设备码或授权码。确认发送后，报告加密经 Cloudflare 或 localhost.run 转交发行方并保存至 GitHub 私有仓库。网络服务商可见连接地址和时间。若未收到回执，可导出报告并通过原联系渠道交给发行方。</p>
         </details>
         <details>
           <summary>智能下载需要手动选择线路吗？</summary>
@@ -537,7 +535,7 @@
             GitHub 直连。
           </p>
           <p>
-            线路提供方可以看到网络地址和公开文件请求。点击软件右上角下载进度，可查看速度、暂停或继续。如果无法联网，可向发行方索取离线完整包。
+            线路提供方可以看到网络地址和公开文件请求。点击软件右上角下载进度，可查看速度、暂停或继续。
           </p>
         </details>
         <details>
@@ -559,18 +557,21 @@
           </p>
         </details>
         <details>
-          <summary>怎样激活并导入自己的影像？</summary>
+          <summary>怎样获得个人授权并导入自己的影像？</summary>
           <p>
-            点击右上角锁形按钮，复制设备码，通过获取软件授权的渠道联系发行方。请勿在公开讨论区发送设备码、授权码或影像。将收到的授权码粘贴到授权窗口并确认。引擎就绪后选择“导入
-            DICOM”，打开标准轴位单帧 CT 文件夹。授权有效期可在授权窗口查询。
+            在本页点击“购买咨询”。获得授权后，点击右上角锁形按钮，复制设备码并按授权流程完成激活。标准授权首次激活及之后每
+            30 天需联网验证。如需离线验证，可通过“联系与反馈”申请。请勿在公开讨论区发送设备码、授权码或影像。引擎就绪后选择“导入
+            DICOM”，打开标准轴位单帧 CT 文件夹。授权有效期可在授权窗口查询。授权期内可获取更新。
           </p>
         </details>
         <details>
-          <summary>下载中断，或需要更换版本怎么办？</summary>
+          <summary>软件怎样更新？</summary>
+          <p>启动时自动检查版本。点击软件右上角的更新按钮，按提示下载有变化的程序文件。更新前请保存工作并等当前任务结束。已安装的重建引擎、授权和本地缓存会保留。</p>
+        </details>
+        <details>
+          <summary>引擎下载中断怎么办？</summary>
           <p>
-            引擎下载中断时，可在软件右上角查看进度并继续下载。已激活的体验版无需另下完整版。更换版本时请先退出旧版，将新版解压到新目录。首次运行前，将旧程序旁的
-            runtime 文件夹完整复制到新版 PulmoStudio.exe
-            旁，即可复用引擎和下载进度。
+            引擎下载中断时，可在软件右上角查看进度并继续下载。请保持软件打开直至下载完成。
           </p>
         </details>
         <details>
@@ -593,7 +594,7 @@
     </main>
     <footer>
       <span>肺境 PulmoStudio　·　专有软件</span
-      ><span>不可用于诊断或手术规划</span
+      ><span>仅限个人研究，不可用于诊断或手术规划</span
       ><a href="https://github.com/Morrowind-Free/PulmoStudio"
         >GitHub 发布仓库 ↗</a
       >
@@ -901,6 +902,14 @@
         schedule();
       });
       show(0, false);
+    </script>
+    <script type="module">
+      import { openContact } from "./contact.js";
+      for (const el of document.querySelectorAll("[data-contact]")) {
+        el.addEventListener("click", () => {
+          openContact(el.getAttribute("data-contact") || "suggestion");
+        });
+      }
     </script>
   </body>
 </html>
